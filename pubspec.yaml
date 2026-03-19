@@ -1,0 +1,51 @@
+name: invoice_by_openhood
+description: "Invoice by OpenHood — Professional invoicing for freelancers and small businesses."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.3
+  pdf: ^3.12.0
+  printing: ^5.14.2
+  csv: ^6.0.0
+  file_picker: ^10.3.10
+  path_provider: ^2.1.5
+  share_plus: ^10.1.4
+  image_picker: ^1.1.2
+  intl: ^0.20.2
+  provider: ^6.1.4
+  # google_fonts removed — fonts bundled locally for offline-only
+  flutter_colorpicker: ^1.1.0
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/NotoSans-Regular.ttf
+    - assets/fonts/NotoSans-Bold.ttf
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.ttf
+          weight: 800
