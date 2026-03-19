@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -181,35 +179,6 @@ class AddressFields extends StatefulWidget {
 }
 
 class _AddressFieldsState extends State<AddressFields> {
-  bool _loading = false;
-
-  Future<void> _lookupPincode(String zip) async {
-    if (zip.length < 5 || zip.length > 6) return;
-    setState(() => _loading = true);
-    try {
-      final uri = Uri.parse('https://api.zippopotam.us/in/$zip');
-      final response = await HttpClient().getUrl(uri).then((r) => r.close());
-      if (response.statusCode == 200) {
-        final body = await response.transform(const Utf8Decoder()).join();
-        final data = json.decode(body) as Map<String, dynamic>;
-        final places = data['places'] as List?;
-        if (places != null && places.isNotEmpty) {
-          final place = places[0] as Map<String, dynamic>;
-          final state = place['state'] as String? ?? '';
-          final country = data['country'] as String? ?? '';
-          widget.onChanged(widget.address.copyWith(
-            zip: zip,
-            state: state,
-            country: country,
-          ));
-        }
-      }
-    } catch (_) {
-      // Silently fail — pincode lookup is best-effort
-    }
-    if (mounted) setState(() => _loading = false);
-  }
-
   @override
   Widget build(BuildContext context) {
     final address = widget.address;
@@ -262,12 +231,7 @@ class _AddressFieldsState extends State<AddressFields> {
               child: AppInput(
                 label: 'ZIP / Pincode',
                 value: address.zip,
-                onChanged: (v) {
-                  onChanged(address.copyWith(zip: v));
-                  if (v.length >= 5 && v.length <= 6 && RegExp(r'^\d+$').hasMatch(v)) {
-                    _lookupPincode(v);
-                  }
-                },
+                onChanged: (v) => onChanged(address.copyWith(zip: v)),
                 placeholder: 'ZIP',
                 keyboardType: TextInputType.number,
               ),

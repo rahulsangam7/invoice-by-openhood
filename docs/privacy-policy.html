@@ -80,22 +80,18 @@
     </ul>
 
     <h2>3. Network Requests</h2>
-    <p>The App makes a single optional network request:</p>
-    <ul>
-      <li><strong>ZIP/Pincode lookup</strong> &mdash; When you enter a ZIP code in an address field, the App may query the public API at <code>api.zippopotam.us</code> to auto-fill state and country fields. Only the ZIP code is sent. No personal data is included. This request uses HTTPS encryption. The lookup silently fails if the device is offline.</li>
-    </ul>
-    <p>No other network requests are made by the App.</p>
+    <p>The App makes <strong>no network requests</strong>. It works entirely offline. No data is ever sent to or received from any server.</p>
 
     <h2>4. Backup &amp; Export</h2>
     <p>The App allows you to create local backup files (JSON format) and export invoices as PDF or CSV. These files are saved to your device and shared only through your device's built-in share functionality (e.g., email, messaging). OpenHood does not have access to any exported files.</p>
 
     <h2>5. Third-Party Services</h2>
-    <p>The App does not integrate any third-party analytics, advertising, or tracking services. The only third-party service used is the open-source ZIP code lookup API mentioned above.</p>
+    <p>The App does not integrate any third-party analytics, advertising, or tracking services.</p>
 
     <h2>6. Permissions</h2>
     <p>The App may request the following device permissions:</p>
     <ul>
-      <li><strong>Internet</strong> &mdash; Used solely for the optional ZIP code lookup feature.</li>
+      <li><strong>Internet</strong> &mdash; Declared by the platform but not actively used by the App. No network requests are made.</li>
       <li><strong>Storage / Photos</strong> &mdash; Used only when you choose to upload a business logo or import/export files. Access is requested at the time of use.</li>
     </ul>
 
