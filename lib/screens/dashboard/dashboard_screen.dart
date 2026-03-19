@@ -1161,7 +1161,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             // Could launch URL in production
           },
           child: Text(
-            'support@openhood.com',
+            'support@openhood.in',
             style: TextStyle(fontFamily: 'Inter',
               fontSize: 12,
               color: accentColor,
